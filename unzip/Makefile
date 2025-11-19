@@ -1,9 +1,15 @@
-CC		:= gcc
-CFLAGS	:= -Wall -Wextra -Werror
+CC		:= clang
+INCLUDE	:= -I./include
+CFLAGS	:= -W -Wall -Wextra
 
 NAME	:= my_unzip
-SRC		:= src/main.c
+SRC		:= src/main.c	\
+		src/alg/cpio.c
 OBJ		:= $(SRC:.c=.o)
+
+ifeq ($(DEBUG), 1)
+	CFLAGS	+= -g3 -fsanitize=address
+endif
 
 all: $(NAME)
 
@@ -19,6 +25,6 @@ fclean: clean
 re: fclean all
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 
 .PHONY: all clean fclean re

@@ -56,3 +56,6 @@ dkms.conf
 
 zip/my_zip
 unzip/my_unzip
+.clangd
+*.json
+*.cache
