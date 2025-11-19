@@ -42,8 +42,21 @@ static int check_header(struct cpio_header *header)
 
 static void print_header(struct cpio_header *header)
 {
-    printf("CPIO Header:\n");
+    printf("CPIO Header: (%ld)\n", sizeof(struct cpio_header));
     printf("  Magic: %.6s\n", header->magic);
+    printf("  Inode: %.8s\n", header->ino);
+    printf("  Mode: %.8s\n", header->mode);
+    printf("  UID: %.8s\n", header->uid);
+    printf("  GID: %.8s\n", header->gid);
+    printf("  NLink: %.8s\n", header->nlink);
+    printf("  MTime: %.8s\n", header->mtime);
+    printf("  FileSize: %.8s\n", header->filesize);
+    printf("  DevMajor: %.8s\n", header->devmajor);
+    printf("  DevMinor: %.8s\n", header->devminor);
+    printf("  RDevMajor: %.8s\n", header->rdevmajor);
+    printf("  RDevMinor: %.8s\n", header->rdevminor);
+    printf("  NameSize: %.8s\n", header->namesize);
+    printf("  Check: %.8s\n", header->check);
 }
 
 static struct fs *parse_cpio(uint8_t *buffer)
